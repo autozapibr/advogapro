@@ -30,6 +30,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/BrandLogo";
 const menuItems = [
   {
     title: "Dashboard",
@@ -103,14 +104,16 @@ export function AppSidebar() {
   };
   return (
     <Sidebar className="border-r border-border/50">
-      <SidebarHeader className="p-6">
+      <SidebarHeader className="px-3 py-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-            <Gavel className="w-4 h-4 text-primary-foreground" />
-          </div>
-          <div>
-            <h2 className="text-lg font-bold">Advoga PRO</h2>
-            <p className="text-xs text-muted-foreground">Sistema Jurídico</p>
+          <BrandLogo size="sidebar" iconOnly />
+          <div className="min-w-0">
+            <p className="text-base font-bold tracking-[-0.02em] leading-tight">
+              Advoga <span className="text-primary">Zapi</span>
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-sidebar-foreground/45">
+              Gestão Jurídica
+            </p>
           </div>
         </div>
       </SidebarHeader>

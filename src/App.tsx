@@ -8,6 +8,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { ThemeProvider } from "next-themes";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteFooter } from "@/components/SiteFooter";
 import { AuthProvider } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
@@ -32,7 +33,7 @@ const queryClient = new QueryClient();
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
         <AuthProvider>
           <TooltipProvider>
             <Toaster />
@@ -45,6 +46,7 @@ const App = () => {
                     <SidebarProvider>
                       <div className="min-h-screen flex w-full">
                         <AppSidebar />
+                        <div className="flex-1 min-w-0 flex flex-col">
                         <main className="flex-1">
                           <div className="p-2 flex items-center justify-between">
                             <SidebarTrigger />
@@ -68,6 +70,8 @@ const App = () => {
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </main>
+                        <SiteFooter compact />
+                        </div>
                       </div>
                     </SidebarProvider>
                   </ProtectedRoute>

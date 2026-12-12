@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const Auth = () => {
   const [loading, setLoading] = useState(false);
@@ -104,7 +106,7 @@ const Auth = () => {
       } else {
         toast({
           title: "Login realizado!",
-          description: "Bem-vindo ao AdvogaPro.",
+          description: "Bem-vindo ao Advoga Zapi.",
         });
         navigate("/");
       }
@@ -120,10 +122,12 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="min-h-screen flex flex-col bg-background">
+      <div className="flex-1 flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Advoga Pro</CardTitle>
+        <CardHeader className="text-center items-center gap-3">
+          <BrandLogo size="lg" />
+          <CardTitle className="text-xl font-semibold">Bem-vindo de volta</CardTitle>
           <CardDescription>
             Sistema de Gestão para Escritórios de Advocacia
           </CardDescription>
@@ -211,6 +215,8 @@ const Auth = () => {
           </Tabs>
         </CardContent>
       </Card>
+      </div>
+      <SiteFooter compact />
     </div>
   );
 };

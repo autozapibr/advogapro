@@ -210,6 +210,11 @@ const Dashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
+              {processos.length === 0 && (
+                <div className="py-10 text-center text-sm text-muted-foreground">
+                  Nenhum processo cadastrado ainda. Comece em <b>Processos</b>.
+                </div>
+              )}
               {processos.map((processo) => (
                 <div key={processo.id} className="flex items-center justify-between p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                   <div className="flex-1">
@@ -238,6 +243,11 @@ const Dashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
+              {proximasAudiencias.length === 0 && (
+                <div className="py-10 text-center text-sm text-muted-foreground">
+                  Sem audiências agendadas para os próximos dias.
+                </div>
+              )}
               {proximasAudiencias.map((audiencia) => (
                 <div key={audiencia.id} className="p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                   <div className="flex items-center justify-between mb-2">
