@@ -106,15 +106,7 @@ export function AppSidebar() {
     <Sidebar className="border-r border-border/50">
       <SidebarHeader className="px-3 py-4">
         <div className="flex items-center gap-3">
-          <BrandLogo size="sidebar" iconOnly />
-          <div className="min-w-0">
-            <p className="text-base font-bold tracking-[-0.02em] leading-tight">
-              Advoga <span className="text-primary">Zapi</span>
-            </p>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-sidebar-foreground/45">
-              Gestão Jurídica
-            </p>
-          </div>
+          <BrandLogo appName="Advoga" icon={<Gavel className="w-full h-full" />} size="sm" subtitle="Gestão Jurídica" />
         </div>
       </SidebarHeader>
 

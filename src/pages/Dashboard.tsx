@@ -140,22 +140,22 @@ const Dashboard = () => {
   }, []);
 
   const metrics = useMemo(() => [
-    { title: 'Total de Clientes', value: String(totalClientes), change: '—', icon: Users, color: 'text-blue-500', bgColor: 'bg-blue-500/10' },
-    { title: 'Processos Ativos', value: String(totalProcessos), change: '—', icon: Briefcase, color: 'text-green-500', bgColor: 'bg-green-500/10' },
-    { title: 'Audiências Hoje', value: String(audienciasHoje), change: '—', icon: Calendar, color: 'text-orange-500', bgColor: 'bg-orange-500/10' },
-    { title: 'Receita Mensal', value: currency(receitaMensal), change: '—', icon: DollarSign, color: 'text-emerald-500', bgColor: 'bg-emerald-500/10' },
+    { title: 'Total de Clientes', value: String(totalClientes), change: '—', icon: Users, color: 'text-primary', bgColor: 'bg-primary/10' },
+    { title: 'Processos Ativos', value: String(totalProcessos), change: '—', icon: Briefcase, color: 'text-primary', bgColor: 'bg-primary/10' },
+    { title: 'Audiências Hoje', value: String(audienciasHoje), change: '—', icon: Calendar, color: 'text-primary', bgColor: 'bg-primary/10' },
+    { title: 'Receita Mensal', value: currency(receitaMensal), change: '—', icon: DollarSign, color: 'text-primary', bgColor: 'bg-emerald-500/10' },
   ], [totalClientes, totalProcessos, audienciasHoje, receitaMensal]);
 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "Em Andamento":
-        return "bg-blue-500/10 text-blue-500 border border-blue-500/20";
+        return "bg-primary/10 text-primary border border-blue-500/20";
       case "Aguardando":
-        return "bg-orange-500/10 text-orange-500 border border-orange-500/20";
+        return "bg-primary/10 text-primary border border-orange-500/20";
       case "Concluído":
-        return "bg-green-500/10 text-green-500 border border-green-500/20";
+        return "bg-primary/10 text-primary border border-green-500/20";
       default:
-        return "bg-gray-500/10 text-gray-500 border border-gray-500/20";
+        return "bg-gray-500/10 text-muted-foreground border border-gray-500/20";
     }
   };
 
@@ -187,7 +187,7 @@ const Dashboard = () => {
                   <p className="text-sm font-medium text-muted-foreground">{metric.title}</p>
                   <p className="text-2xl font-bold">{metric.value}</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    <span className="text-green-500">{metric.change}</span> vs mês anterior
+                    <span className="text-primary">{metric.change}</span> vs mês anterior
                   </p>
                 </div>
                 <div className={`p-3 rounded-lg ${metric.bgColor}`}>
@@ -313,21 +313,21 @@ const Dashboard = () => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-500" />
+                  <CheckCircle className="w-4 h-4 text-primary" />
                   <span className="text-sm">Casos Ganhos</span>
                 </div>
                 <span className="font-medium">{statsMes.ganhos}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-orange-500" />
+                  <AlertCircle className="w-4 h-4 text-primary" />
                   <span className="text-sm">Em Andamento</span>
                 </div>
                 <span className="font-medium">{statsMes.andamento}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-blue-500" />
+                  <FileText className="w-4 h-4 text-primary" />
                   <span className="text-sm">Novos Casos</span>
                 </div>
                 <span className="font-medium">{statsMes.novos}</span>
@@ -347,11 +347,11 @@ const Dashboard = () => {
             <div className="space-y-4">
               <div>
                 <p className="text-sm text-muted-foreground">Receita Total</p>
-                <p className="text-2xl font-bold text-green-500">{currency(resumoFinanceiro.receitaTotal)}</p>
+                <p className="text-2xl font-bold text-primary">{currency(resumoFinanceiro.receitaTotal)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Honorários Pendentes</p>
-                <p className="text-lg font-medium text-orange-500">{currency(resumoFinanceiro.pendentes)}</p>
+                <p className="text-lg font-medium text-primary">{currency(resumoFinanceiro.pendentes)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Despesas do Mês</p>

@@ -58,7 +58,7 @@ const getStatusBadgeClass = (status: Audiencia["status"]) => {
     case "Reagendada":
       return "bg-yellow-500/20 text-yellow-400 border-yellow-500/20";
     default:
-      return "bg-gray-500/20 text-gray-400 border-gray-500/20";
+      return "bg-gray-500/20 text-muted-foreground border-gray-500/20";
   }
 };
 

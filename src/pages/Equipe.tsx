@@ -229,7 +229,7 @@ export default function Equipe() {
       case 'Ativo': return 'bg-green-100 text-green-800';
       case 'Inativo': return 'bg-red-100 text-red-800';
       case 'Férias': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -418,7 +418,7 @@ export default function Equipe() {
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
         <Input
           placeholder="Buscar membros..."
           value={searchTerm}

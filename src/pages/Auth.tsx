@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2 } from "lucide-react";
+import { Loader2, Scale } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -126,7 +126,7 @@ const Auth = () => {
       <div className="flex-1 flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center items-center gap-3">
-          <BrandLogo size="lg" />
+          <BrandLogo appName="Advoga" icon={<Scale className="w-full h-full" />} size="lg" />
           <CardTitle className="text-xl font-semibold">Bem-vindo de volta</CardTitle>
           <CardDescription>
             Sistema de Gestão para Escritórios de Advocacia

@@ -174,18 +174,18 @@ const Agenda = () => {
   const getStatusColor = (status: string, type: string) => {
     if (type === 'audiencia') {
       switch (status) {
-        case 'Agendada': return 'bg-blue-100 text-blue-800';
+        case 'Agendada': return 'bg-primary/10 text-blue-800';
         case 'Realizada': return 'bg-green-100 text-green-800';
         case 'Cancelada': return 'bg-red-100 text-red-800';
         case 'Reagendada': return 'bg-yellow-100 text-yellow-800';
-        default: return 'bg-gray-100 text-gray-800';
+        default: return 'bg-muted text-foreground';
       }
     } else {
       switch (status) {
         case 'Pendente': return 'bg-yellow-100 text-yellow-800';
-        case 'Em Andamento': return 'bg-blue-100 text-blue-800';
+        case 'Em Andamento': return 'bg-primary/10 text-blue-800';
         case 'Concluída': return 'bg-green-100 text-green-800';
-        default: return 'bg-gray-100 text-gray-800';
+        default: return 'bg-muted text-foreground';
       }
     }
   };
@@ -195,7 +195,7 @@ const Agenda = () => {
       case 'Alta': return 'bg-red-100 text-red-800';
       case 'Média': return 'bg-yellow-100 text-yellow-800';
       case 'Baixa': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -210,14 +210,14 @@ const Agenda = () => {
     return (
       <div className="p-6 space-y-6">
         <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
+          <div className="h-8 bg-muted rounded w-1/4 mb-4"></div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-4">
-              <div className="h-64 bg-gray-200 rounded"></div>
+              <div className="h-64 bg-muted rounded"></div>
             </div>
             <div className="space-y-4">
-              <div className="h-32 bg-gray-200 rounded"></div>
-              <div className="h-32 bg-gray-200 rounded"></div>
+              <div className="h-32 bg-muted rounded"></div>
+              <div className="h-32 bg-muted rounded"></div>
             </div>
           </div>
         </div>
@@ -322,7 +322,7 @@ const Agenda = () => {
                           {item.type === 'audiencia' ? (
                             <Briefcase className="w-5 h-5 text-blue-600" />
                           ) : (
-                            <CheckCircle className="w-5 h-5 text-green-600" />
+                            <CheckCircle className="w-5 h-5 text-primary" />
                           )}
                           <h4 className="font-semibold text-lg">{item.title}</h4>
                         </div>
@@ -375,10 +375,10 @@ const Agenda = () => {
                   <div className="text-sm text-blue-600">Audiências</div>
                 </div>
                 <div className="text-center p-3 bg-green-50 rounded-lg">
-                  <div className="text-2xl font-bold text-green-600">
+                  <div className="text-2xl font-bold text-primary">
                     {agendaItems.filter(item => item.type === 'tarefa').length}
                   </div>
-                  <div className="text-sm text-green-600">Tarefas</div>
+                  <div className="text-sm text-primary">Tarefas</div>
                 </div>
                 <div className="text-center p-3 bg-yellow-50 rounded-lg">
                   <div className="text-2xl font-bold text-yellow-600">
@@ -388,11 +388,11 @@ const Agenda = () => {
                   </div>
                   <div className="text-sm text-yellow-600">Pendentes</div>
                 </div>
-                <div className="text-center p-3 bg-gray-50 rounded-lg">
-                  <div className="text-2xl font-bold text-gray-600">
+                <div className="text-center p-3 bg-muted rounded-lg">
+                  <div className="text-2xl font-bold text-muted-foreground">
                     {agendaItems.length}
                   </div>
-                  <div className="text-sm text-gray-600">Total</div>
+                  <div className="text-sm text-muted-foreground">Total</div>
                 </div>
               </div>
             </CardContent>

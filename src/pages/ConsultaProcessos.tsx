@@ -472,7 +472,7 @@ export default function ConsultaProcessos() {
                                   .map((mov, idx) => (
                                     <div
                                       key={idx}
-                                      className="border-l-2 border-gray-200 pl-3"
+                                      className="border-l-2 border-border pl-3"
                                     >
                                       <p className="font-medium">
                                         {mov.nome}

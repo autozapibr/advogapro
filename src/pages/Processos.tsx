@@ -349,8 +349,8 @@ const Processos = () => {
       titulo: "Total de Processos",
       valor: String(processos.length),
       icone: Briefcase,
-      cor: "text-blue-500",
-      fundo: "bg-blue-500/10",
+      cor: "text-primary",
+      fundo: "bg-primary/10",
     },
     {
       titulo: "Em Andamento",
@@ -358,15 +358,15 @@ const Processos = () => {
         processos.filter((p) => p.status === "Em Andamento").length
       ),
       icone: Clock,
-      cor: "text-orange-500",
-      fundo: "bg-orange-500/10",
+      cor: "text-primary",
+      fundo: "bg-primary/10",
     },
     {
       titulo: "Concluídos",
       valor: String(processos.filter((p) => p.status === "Concluído").length),
       icone: CheckCircle,
-      cor: "text-green-500",
-      fundo: "bg-green-500/10",
+      cor: "text-primary",
+      fundo: "bg-primary/10",
     },
     {
       titulo: "Atrasados",
@@ -397,13 +397,13 @@ const Processos = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "Em Andamento":
-        return "bg-blue-500/10 text-blue-500 border border-blue-500/20";
+        return "bg-primary/10 text-primary border border-blue-500/20";
       case "Aguardando":
-        return "bg-orange-500/10 text-orange-500 border border-orange-500/20";
+        return "bg-primary/10 text-primary border border-orange-500/20";
       case "Concluído":
-        return "bg-green-500/10 text-green-500 border border-green-500/20";
+        return "bg-primary/10 text-primary border border-green-500/20";
       default:
-        return "bg-gray-500/10 text-gray-500 border border-gray-500/20";
+        return "bg-gray-500/10 text-muted-foreground border border-gray-500/20";
     }
   };
 
@@ -414,9 +414,9 @@ const Processos = () => {
       case "Média":
         return "bg-yellow-500/10 text-yellow-500 border border-yellow-500/20";
       case "Baixa":
-        return "bg-green-500/10 text-green-500 border border-green-500/20";
+        return "bg-primary/10 text-primary border border-green-500/20";
       default:
-        return "bg-gray-500/10 text-gray-500 border border-gray-500/20";
+        return "bg-gray-500/10 text-muted-foreground border border-gray-500/20";
     }
   };
 

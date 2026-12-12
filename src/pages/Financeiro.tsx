@@ -324,13 +324,13 @@ const Financeiro = () => {
       title: "Total a Receber",
       value: `R$ ${totalAReceber.toFixed(2)}`,
       icon: DollarSign,
-      color: "text-orange-500",
+      color: "text-primary",
     },
     {
       title: "Recebido (30d)",
       value: `R$ ${recebido30dias.toFixed(2)}`,
       icon: TrendingUp,
-      color: "text-green-500",
+      color: "text-primary",
     },
     {
       title: "Lançamentos Atrasados",
@@ -343,7 +343,7 @@ const Financeiro = () => {
   const getStatusBadge = (variant: "success" | "warning" | "destructive") => {
     switch (variant) {
       case "success":
-        return "bg-green-500/10 text-green-500 border-green-500/20";
+        return "bg-primary/10 text-primary border-green-500/20";
       case "warning":
         return "bg-yellow-500/10 text-yellow-500 border-yellow-500/20";
       case "destructive":
@@ -528,8 +528,8 @@ const Financeiro = () => {
                     
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div className="flex items-center gap-2">
-                        <DollarSign className="h-3 w-3 text-green-600" />
-                        <span className="font-medium text-green-600">
+                        <DollarSign className="h-3 w-3 text-primary" />
+                        <span className="font-medium text-primary">
                           R$ {lancamento.valor.toFixed(2)}
                         </span>
                       </div>

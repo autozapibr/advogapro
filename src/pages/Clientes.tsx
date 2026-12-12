@@ -239,8 +239,8 @@ const Clientes = () => {
 
   const getStatusBadge = (status: string) => {
     return status === "Ativo" 
-      ? "bg-green-500/10 text-green-500 border border-green-500/20"
-      : "bg-gray-500/10 text-gray-500 border border-gray-500/20";
+      ? "bg-primary/10 text-primary border border-green-500/20"
+      : "bg-gray-500/10 text-muted-foreground border border-gray-500/20";
   };
 
   const formFields = (

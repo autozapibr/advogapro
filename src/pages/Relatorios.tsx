@@ -74,7 +74,7 @@ const Relatorios = () => {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">Recebido (Últimos 30 dias)</CardTitle>
-                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <CheckCircle className="h-4 w-4 text-primary" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{recebidoUltimos30Dias.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
