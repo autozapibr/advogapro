@@ -246,7 +246,12 @@ export default function ConsultaProcessos() {
       }
     } catch (error) {
       console.error("Erro ao buscar processo:", error);
-      setErro("Erro ao buscar processo: " + (error as Error).message);
+      const msg = (error as Error).message;
+      setErro(
+        /failed to fetch|network|load failed/i.test(msg)
+          ? "Não consegui falar com o serviço de consulta agora. Verifique a conexão e tente novamente em instantes."
+          : "Erro ao buscar processo: " + msg
+      );
     } finally {
       setLoading(false);
     }
