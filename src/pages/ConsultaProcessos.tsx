@@ -364,6 +364,9 @@ export default function ConsultaProcessos() {
               </>
             )}
           </Button>
+          <p className="text-xs text-muted-foreground">
+            A consulta é feita direto na base do CNJ e pode levar até 30 segundos.
+          </p>
         </CardContent>
       </Card>
 
