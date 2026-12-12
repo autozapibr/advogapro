@@ -214,8 +214,10 @@ export default function ConsultaProcessos() {
     setResultados([]);
 
     try {
-      // URL do webhook do n8n - substitua pela URL real do seu webhook
-      const webhookUrl = "https://oito.typebot.live/webhook/consulta-processo";
+      // Webhook do n8n do ecossistema (workflow "DataJud — Consulta de Processos")
+      const webhookUrl =
+        (import.meta.env.VITE_N8N_WEBHOOK_URL as string) ||
+        "https://flow.autozapi.com/webhook/consulta-processo";
 
       const response = await fetch(webhookUrl, {
         method: "POST",
@@ -228,11 +230,13 @@ export default function ConsultaProcessos() {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Erro na consulta: ${response.status}`);
-      }
+      const data = await response.json().catch(() => null);
 
-      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(
+          (data && (data.message as string)) || `Erro na consulta: ${response.status}`
+        );
+      }
       console.log("Resposta do webhook:", data); // Debug
 
       if (data.success && data.data) {
@@ -249,11 +253,18 @@ export default function ConsultaProcessos() {
   };
 
   const formatarData = (dataString: string) => {
-    try {
-      return new Date(dataString).toLocaleDateString("pt-BR");
-    } catch {
-      return dataString;
+    if (!dataString) return "Não informada";
+    // DataJud entrega data de ajuizamento como AAAAMMDDHHMMSS
+    const compacta = dataString.replace(/\D/g, "");
+    if (compacta.length >= 8 && /^\d{8}/.test(compacta) && !dataString.includes("-")) {
+      const d = compacta.slice(6, 8),
+        m = compacta.slice(4, 6),
+        a = compacta.slice(0, 4);
+      return `${d}/${m}/${a}`;
     }
+    const data = new Date(dataString);
+    if (Number.isNaN(data.getTime())) return "Não informada";
+    return data.toLocaleDateString("pt-BR");
   };
 
   const formatarNumeroProcesso = (numero: string) => {
@@ -363,13 +374,13 @@ export default function ConsultaProcessos() {
           <CardHeader>
             <CardTitle>Resultados da Consulta</CardTitle>
             <CardDescription>
-              {resultados.length} processo(s) encontrado(s)
+              {resultados.length} {resultados.length === 1 ? "processo encontrado" : "processos encontrados"}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {resultados.map((processo, index) => (
-                <Card key={index} className="border-l-4 border-l-blue-500">
+                <Card key={index} className="border-l-4 border-l-primary">
                   <CardContent className="pt-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
@@ -444,6 +455,9 @@ export default function ConsultaProcessos() {
                         <div className="mt-4">
                           <h4 className="font-medium mb-2">Partes:</h4>
                           <div className="space-y-1 text-sm">
+                            {(!processo.partes || processo.partes.length === 0) && (
+                              <p className="text-muted-foreground">Nenhuma parte informada pelo tribunal.</p>
+                            )}
                             {processo.partes?.slice(0, 3).map((parte, idx) => (
                               <p key={idx} className="text-muted-foreground">
                                 <span className="font-medium">
